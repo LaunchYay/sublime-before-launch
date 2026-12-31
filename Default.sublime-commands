@@ -1,0 +1,5 @@
+[
+	{ "caption": "Before Launch: Check This Page", "command": "before_launch_page" },
+	{ "caption": "Before Launch: Check a Folder of Pages", "command": "before_launch_folder" },
+	{ "caption": "Before Launch: Check an Address", "command": "before_launch_address" },
+]
