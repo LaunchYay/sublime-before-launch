@@ -21,6 +21,8 @@ def show(window, folder, lines):
         "result_base_dir": folder or "",
         "word_wrap": True, "line_numbers": False, "gutter": False, "scroll_past_end": False,
     })
+    # The second call makes Sublime Text read those settings, else F4 and a double click do nothing
+    panel = window.create_output_panel(PANEL)
     panel.run_command("append", {"characters": "\n".join(lines) + "\n", "force": True})
     panel.set_read_only(True)
     window.run_command("show_panel", {"panel": "output." + PANEL})
@@ -55,15 +57,14 @@ class BeforeLaunchPageCommand(sublime_plugin.WindowCommand):
 
 
 class BeforeLaunchFolderCommand(sublime_plugin.WindowCommand):
-    def is_enabled(self):
-        return bool(self.window.folders())
-
     def run(self, folder=None):
         folders = self.window.folders()
         if folder:
             self.start(folder)
-        elif len(folders) == 1:
-            self.ask(folders[0])
+        elif len(folders) < 2:
+            view = self.window.active_view()
+            path = view.file_name() if view else None
+            self.ask(folders[0] if folders else os.path.dirname(path) if path else os.path.expanduser("~"))
         else:
             self.window.show_quick_panel(folders, lambda i: self.ask(folders[i]) if i >= 0 else None)
 
