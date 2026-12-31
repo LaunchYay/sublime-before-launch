@@ -21,8 +21,7 @@ jobs:
           package-name: Before Launch
   plain:
     runs-on: ubuntu-latest
+    container: python:3.8
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with: {python-version: "3.8"}
       - run: python tests/test_page.py
