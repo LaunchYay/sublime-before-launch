@@ -39,7 +39,7 @@ It adds no key bindings and no context menu. If you want a key, put this in your
 
 ## Tests
 
-`tests/` puts one mistake of each kind in a page and checks that each is named at its place, that a good page has nothing, and that the three commands work in Sublime Text itself, on Linux, Windows and macOS.
+`tests/` puts one mistake of each kind in a page and checks that each is named at its place, that a good page has nothing, and that the three commands work in Sublime Text itself, on Linux and Windows. macOS was not tried.
 
 ## Who makes it
 
