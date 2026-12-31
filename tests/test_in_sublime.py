@@ -25,6 +25,7 @@ class InSublime(DeferrableTestCase):
         self.window.focus_view(view)
         before = view.substr(sublime.Region(0, view.size()))
         self.window.run_command("before_launch_page")
+        self.assertEqual(self.window.active_panel(), "output." + PANEL)
         yield lambda: "to mend" in self.panel()
         text = self.panel()
         self.assertIn("  4:3  MEND  the title is still a default: Vite App", text)
@@ -53,7 +54,7 @@ class InSublime(DeferrableTestCase):
 
     def test_an_address_that_nobody_answers(self):
         self.window.run_command("before_launch_address", {"url": "http://127.0.0.1:9"})
-        yield lambda: "page opens" in self.panel()
+        yield {"condition": lambda: "page opens" in self.panel(), "timeout": 30000}  # Windows tries for seconds
         self.assertIn("COULDN'T READ  page opens", self.panel())
 
     def test_what_the_palette_offers(self):
